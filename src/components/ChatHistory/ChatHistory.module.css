@@ -1,0 +1,302 @@
+.ChatHistory {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+}
+
+.Header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 0 12px 0;
+  border-bottom: 1px solid light-dark(rgba(200, 200, 200, 0.2), rgba(100, 100, 100, 0.2));
+}
+
+.Header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: light-dark(#1f2937, #f3f4f6);
+}
+
+.NewChatBtn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid light-dark(#d1d5db, #4b5563);
+  border-radius: 8px;
+  background: light-dark(#f0f4f8, #3a3a3a);
+  color: light-dark(#1e40af, #60a5fa);
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.NewChatBtn:hover {
+  background: light-dark(rgba(30, 64, 175, 0.1), rgba(96, 165, 250, 0.15));
+  border-color: light-dark(#1e40af, #60a5fa);
+}
+
+.NewChatBtn:active {
+  transform: scale(0.95);
+}
+
+.ChatList {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ChatList::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ChatList::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ChatList::-webkit-scrollbar-thumb {
+  background: light-dark(#d1d5db, #4b5563);
+  border-radius: 3px;
+}
+
+.ChatList::-webkit-scrollbar-thumb:hover {
+  background: light-dark(#9ca3af, #6b7280);
+}
+
+.DateGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.DateHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: light-dark(rgba(0, 0, 0, 0.02), rgba(255, 255, 255, 0.02));
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 12px;
+  font-weight: 600;
+  color: light-dark(#6b7280, #9ca3af);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.DateHeader:hover {
+  background: light-dark(rgba(0, 0, 0, 0.04), rgba(255, 255, 255, 0.04));
+}
+
+.Arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+  font-size: 10px;
+}
+
+.DateChats {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 0;
+}
+
+.ChatItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ChatButton {
+  flex: 1;
+  padding: 10px 12px;
+  background: light-dark(#ffffff, #2d2d2d);
+  border: 1px solid light-dark(#e5e7eb, #404040);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
+}
+
+.ChatButton:hover {
+  background: light-dark(#f3f4f6, #3a3a3a);
+  border-color: light-dark(#d1d5db, #505050);
+}
+
+.ChatButton.Active {
+  background: linear-gradient(135deg, light-dark(#f0f4f8, #2a3a50) 0%, light-dark(#d9e2ec, #2d3a45) 100%);
+  border-color: light-dark(#1e40af, #60a5fa);
+  box-shadow: 0 0 0 2px light-dark(rgba(30, 64, 175, 0.1), rgba(96, 165, 250, 0.1));
+}
+
+.ChatTitle {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: light-dark(#1f2937, #f3f4f6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.ChatAssistant {
+  display: block;
+  font-size: 11px;
+  color: light-dark(#9ca3af, #6b7280);
+  font-weight: 400;
+}
+
+.DeleteBtn {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: light-dark(#f3f4f6, #3a3a3a);
+  border: 1px solid light-dark(#d1d5db, #4b5563);
+  border-radius: 6px;
+  color: light-dark(#ef4444, #f87171);
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.DeleteBtn:hover {
+  background: light-dark(#fee2e2, #5a3a3a);
+  border-color: light-dark(#ef4444, #f87171);
+}
+
+.ConfirmDelete {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  margin-top: 4px;
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  background: light-dark(#fff, #2d2d2d);
+  border: 1px solid light-dark(#e5e7eb, #404040);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.3));
+  z-index: 10;
+}
+
+.ConfirmBtn,
+.CancelBtn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.ConfirmBtn {
+  background: #ef4444;
+  color: white;
+}
+
+.ConfirmBtn:hover {
+  background: #dc2626;
+}
+
+.CancelBtn {
+  background: light-dark(#f3f4f6, #3a3a3a);
+  color: light-dark(#1f2937, #f3f4f6);
+  border: 1px solid light-dark(#d1d5db, #4b5563);
+}
+
+.CancelBtn:hover {
+  background: light-dark(#e5e7eb, #4a4a4a);
+}
+
+.Empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+}
+
+.Empty p {
+  margin: 0;
+  font-size: 14px;
+  color: light-dark(#1f2937, #f3f4f6);
+  font-weight: 500;
+}
+
+.EmptySubtext {
+  font-size: 12px;
+  color: light-dark(#9ca3af, #6b7280) !important;
+  font-weight: 400 !important;
+}
+
+.Actions {
+  display: flex;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid light-dark(rgba(200, 200, 200, 0.2), rgba(100, 100, 100, 0.2));
+}
+
+.ActionButton {
+  flex: 1;
+  padding: 8px 12px;
+  background: light-dark(#f0f4f8, #3a3a3a);
+  border: 1px solid light-dark(#d1d5db, #4b5563);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: light-dark(#1f2937, #f3f4f6);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.ActionButton:hover {
+  background: light-dark(#e5e7eb, #4a4a4a);
+  border-color: light-dark(#9ca3af, #6b7280);
+}
+
+.ActionButton:active {
+  background: light-dark(#d1d5db, #3a3a3a);
+}
+
+@media (max-width: 768px) {
+  .ChatHistory {
+    gap: 12px;
+  }
+
+  .Header h3 {
+    font-size: 14px;
+  }
+
+  .ChatTitle {
+    font-size: 12px;
+  }
+
+  .ChatAssistant {
+    font-size: 10px;
+  }
+}

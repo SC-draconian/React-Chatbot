@@ -1,0 +1,277 @@
+.Overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: light-dark(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.Modal {
+  background: light-dark(rgba(255, 255, 255, 0.95), rgba(30, 30, 30, 0.95));
+  border-radius: 16px;
+  border: 1px solid light-dark(rgba(200, 200, 200, 0.3), rgba(100, 100, 100, 0.3));
+  box-shadow: 0 20px 60px light-dark(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.4));
+  width: 90%;
+  max-width: 600px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(10px);
+}
+
+.Header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  border-bottom: 1px solid light-dark(rgba(200, 200, 200, 0.2), rgba(100, 100, 100, 0.2));
+}
+
+.Header h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  background: linear-gradient(135deg, light-dark(#1e40af, #60a5fa) 0%, light-dark(#7c3aed, #a78bfa) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.CloseButton {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: light-dark(#6b7280, #9ca3af);
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.CloseButton:hover {
+  color: light-dark(#1f2937, #f3f4f6);
+  background: light-dark(#f0f4f8, #3a3a3a);
+  border-radius: 8px;
+}
+
+.Content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.Content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.Content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.Content::-webkit-scrollbar-thumb {
+  background: light-dark(#d1d5db, #4b5563);
+  border-radius: 4px;
+}
+
+.Content::-webkit-scrollbar-thumb:hover {
+  background: light-dark(#9ca3af, #6b7280);
+}
+
+.InfoBox {
+  padding: 16px;
+  background: light-dark(rgba(30, 64, 175, 0.05), rgba(96, 165, 250, 0.1));
+  border: 1px solid light-dark(rgba(30, 64, 175, 0.2), rgba(96, 165, 250, 0.2));
+  border-radius: 12px;
+  color: light-dark(#1e40af, #60a5fa);
+}
+
+.InfoBox p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.InfoBox a {
+  color: light-dark(#1e40af, #60a5fa);
+  text-decoration: underline;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.InfoBox a:hover {
+  opacity: 0.8;
+}
+
+.Section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.Section h3 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: light-dark(#1f2937, #f3f4f6);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.8;
+}
+
+.ApiKeyField {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ApiKeyField label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: light-dark(#1f2937, #f3f4f6);
+}
+
+.Link {
+  font-size: 12px;
+  color: light-dark(#1e40af, #60a5fa);
+  text-decoration: none;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.Link:hover {
+  background: light-dark(rgba(30, 64, 175, 0.1), rgba(96, 165, 250, 0.1));
+  text-decoration: underline;
+}
+
+.Input {
+  padding: 12px 14px;
+  border: 1px solid light-dark(#d1d5db, #4b5563);
+  border-radius: 8px;
+  background: light-dark(#ffffff, #2d2d2d);
+  color: light-dark(#1f2937, #f3f4f6);
+  font-size: 14px;
+  font-family: 'Courier New', monospace;
+  transition: all 0.2s ease;
+}
+
+.Input:focus {
+  outline: none;
+  border-color: light-dark(#1e40af, #60a5fa);
+  box-shadow: 0 0 0 3px light-dark(rgba(30, 64, 175, 0.1), rgba(96, 165, 250, 0.1));
+}
+
+.SavedIndicator {
+  font-size: 12px;
+  color: light-dark(#059669, #10b981);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.Footer {
+  padding: 20px 24px;
+  border-top: 1px solid light-dark(rgba(200, 200, 200, 0.2), rgba(100, 100, 100, 0.2));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.SuccessMessage {
+  margin: 0;
+  color: light-dark(#059669, #10b981);
+  font-size: 14px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.ButtonGroup {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.SaveButton {
+  padding: 10px 24px;
+  background: linear-gradient(135deg, light-dark(#1e40af, #3b82f6) 0%, light-dark(#7c3aed, #8b5cf6) 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px light-dark(rgba(30, 64, 175, 0.2), rgba(59, 130, 246, 0.3));
+}
+
+.SaveButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px light-dark(rgba(30, 64, 175, 0.3), rgba(59, 130, 246, 0.4));
+}
+
+.SaveButton:active {
+  transform: translateY(0);
+}
+
+.ClearButton {
+  padding: 10px 24px;
+  background: light-dark(#f3f4f6, #3a3a3a);
+  color: light-dark(#374151, #e5e7eb);
+  border: 1px solid light-dark(#d1d5db, #4b5563);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ClearButton:hover {
+  background: light-dark(#e5e7eb, #4a4a4a);
+  border-color: light-dark(#9ca3af, #6b7280);
+}
+
+.ClearButton:active {
+  background: light-dark(#d1d5db, #3a3a3a);
+}
+
+@media (max-width: 768px) {
+  .Modal {
+    width: 95%;
+    max-height: 90vh;
+  }
+
+  .Header {
+    padding: 16px;
+  }
+
+  .Content {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .ButtonGroup {
+    flex-direction: column;
+  }
+
+  .SaveButton,
+  .ClearButton {
+    width: 100%;
+  }
+}

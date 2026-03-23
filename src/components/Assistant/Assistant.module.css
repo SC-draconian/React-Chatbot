@@ -1,0 +1,45 @@
+.Assistant {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.Assistant span:first-child {
+  font-weight: 600;
+  font-size: 14px;
+  color: light-dark(#1e40af, #60a5fa);
+}
+
+.Assistant select {
+  padding: 10px 12px;
+  border: 1px solid light-dark(#d1d5db, #4b5563);
+  border-radius: 8px;
+  background: light-dark(#ffffff, #2d2d2d);
+  color: light-dark(#1f2937, #f3f4f6);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.Assistant select:hover {
+  border-color: light-dark(#9ca3af, #6b7280);
+}
+
+.Assistant select:focus {
+  outline: none;
+  border-color: light-dark(#1e40af, #60a5fa);
+  box-shadow: 0 0 0 3px light-dark(rgba(30, 64, 175, 0.1), rgba(96, 165, 250, 0.1));
+}
+
+.Message {
+  width: 100%;
+  font-size: 13px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border-left: 3px solid #b42318;
+  background: light-dark(rgba(180, 35, 24, 0.05), rgba(180, 35, 24, 0.1));
+  color: light-dark(#7f1d1a, #fca5a5);
+}

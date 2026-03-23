@@ -1,0 +1,35 @@
+.Theme {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.Theme span {
+  font-weight: 600;
+  font-size: 14px;
+  color: light-dark(#1e40af, #60a5fa);
+}
+
+.Theme select {
+  min-width: 96px;
+  height: 40px;
+  border: 2px solid light-dark(#d1d5db, #4b5563);
+  border-radius: 8px;
+  background: light-dark(#ffffff, #2d2d2d);
+  color: light-dark(#1f2937, #f3f4f6);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0 12px;
+}
+
+.Theme select:hover {
+  border-color: light-dark(#1e40af, #60a5fa);
+  background: light-dark(#f0f4f8, #3a3a3a);
+}
+
+.Theme select:focus {
+  outline: none;
+  border-color: light-dark(#1e40af, #60a5fa);
+  box-shadow: 0 0 0 3px light-dark(rgba(30, 64, 175, 0.1), rgba(96, 165, 250, 0.1));
+}

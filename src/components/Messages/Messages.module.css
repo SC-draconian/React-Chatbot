@@ -1,0 +1,68 @@
+.Messages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.Messages::-webkit-scrollbar {
+  width: 8px;
+}
+
+.Messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.Messages::-webkit-scrollbar-thumb {
+  background: light-dark(#d1d5db, #4b5563);
+  border-radius: 4px;
+}
+
+.Messages::-webkit-scrollbar-thumb:hover {
+  background: light-dark(#9ca3af, #6b7280);
+}
+
+.Group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.Group:nth-last-of-type(2) {
+  /* 12px - gap between groups */
+  min-height: calc(100% - 12px);
+}
+
+.Message {
+  width: 90%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  transition: all 0.2s ease;
+
+  &[data-role="system"] {
+    background: light-dark(rgba(240, 82, 82, 0.1), rgba(240, 82, 82, 0.15));
+    border: 1px solid light-dark(rgba(240, 82, 82, 0.2), rgba(240, 82, 82, 0.3));
+    color: light-dark(#991b1b, #fca5a5);
+  }
+
+  &[data-role="user"] {
+    align-self: flex-end;
+    background: linear-gradient(135deg, light-dark(#1e40af, #3b82f6) 0%, light-dark(#7c3aed, #8b5cf6) 100%);
+    color: light-dark(#ffffff, #ffffff);
+    box-shadow: 0 2px 8px light-dark(rgba(30, 64, 175, 0.2), rgba(59, 130, 246, 0.3));
+  }
+}
+
+.Markdown pre {
+  white-space: pre-wrap;
+}
+
+.Markdown pre:has(code) {
+  padding: 8px;
+  border-radius: 8px;
+  background: light-dark(#f9f9f9, #171717);
+}
